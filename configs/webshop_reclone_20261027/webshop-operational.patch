@@ -1,0 +1,25 @@
+diff --git a/web_agent_site/app.py b/web_agent_site/app.py
+index a1a5e6c..a71b6ef 100644
+--- a/web_agent_site/app.py
++++ b/web_agent_site/app.py
+@@ -1,4 +1,4 @@
+-import argparse, json, logging, random
++import argparse, json, logging, random, os
+ from pathlib import Path
+ from ast import literal_eval
+ 
+@@ -232,7 +232,7 @@ def done(session_id, asin, options):
+     )
+     user_sessions[session_id]['done'] = True
+     user_sessions[session_id]['reward'] = reward
+-    print(user_sessions)
++    print(f"WebShop completed: session={session_id}, reward={reward}")
+ 
+     logger = logging.getLogger(session_id)
+     logger.info(json.dumps(dict(
+@@ -277,4 +277,4 @@ if __name__ == "__main__":
+         user_log_dir.mkdir(parents=True, exist_ok=True)
+     SHOW_ATTRS_TAB = args.attrs
+ 
+-    app.run(host='0.0.0.0', port=3000)
++    app.run(host='0.0.0.0', port=int(os.environ.get('WEBSHOP_PORT', '3000')))

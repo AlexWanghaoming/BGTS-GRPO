@@ -1,0 +1,32 @@
+# Pan et al. (Findings EMNLP 2025), Section 3 and Algorithm 1.
+# Environment completion/rewards replace the paper's answer reward model.
+method:
+  algorithm: coat
+
+algo:
+  max_simulations: 50  # expansion rounds, up to max_child evaluations per round
+  max_child: 4
+  max_depth: 30  # environment steps; -1 removes the depth bound
+  workers: 4
+  use_fewshot: false
+  coat_beta: 0.1
+  coat_exploration_weight: 1.0
+  coat_memory_max_tokens: 128
+  coat_stop_on_success: false  # retain alternatives for tree sampling
+
+model:
+  temperature: 1.0
+  max_tokens: 256
+  stop: " <"
+
+env:
+  data_split: train
+  env_num: 1000
+  restart: false
+
+# Optional instruction model for association/evaluation. An empty name reuses
+# model. Action-only SFT checkpoints often cannot produce numeric evaluations.
+coat_model:
+  base_url: ""
+  model_name: ""
+  api_key: EMPTY

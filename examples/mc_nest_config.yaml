@@ -1,0 +1,34 @@
+# MC-NEST adaptation: one simulation = one complete environment rollout.
+method:
+  algorithm: mc_nest
+algo:
+  max_simulations: 50
+  max_child: 4
+  max_depth: 30
+  workers: 4
+  use_fewshot: false
+  mc_nest_policy: importance  # greedy / importance / pairwise
+  mc_nest_exploration: 1.0
+  mc_nest_epsilon: 1.0e-10
+  mc_nest_reward_limit: 95
+  mc_nest_reward_penalty: 5
+  mc_nest_aux_max_tokens: 256
+  mc_nest_initialization: zero_shot  # zero_shot / dummy
+  mc_nest_seed: 1
+model:
+  temperature: 1.0
+  max_tokens: 256
+  stop: " <"
+# Separate instruction model for critique and integer evaluation. Empty name
+# reuses policy; action-only SFT models may not support these instructions.
+mc_nest_model:
+  base_url: ""
+  model_name: ""
+  api_key: EMPTY
+env:
+  data_split: train
+  env_num: 1000
+  restart: false
+dataset:
+  build_method: grpo
+  min_std: 0.10

@@ -1,0 +1,14 @@
+In the Webshop task:
+1. **Thinking Step**: Before every action, output `Think: ` followed by a brief summary of the current situation and a clear plan for the next action.
+2. **Action Rules**:
+   - Use a search action to retrieve product information: `Action: search[query]`. The query may consist of keywords from the user instruction or other terms helpful for finding relevant items.
+   - If the initial search results do not satisfy the requirements, you may perform additional searches, but complete the task in as few attempts as possible.
+   - On the product page, select the correct variants (e.g., scent, size).
+   - Submit the purchase by clicking the buy button: `Action: click[Buy Now]`.
+   - You have a step-limit of 15. Regardless of imperfections, always select and purchase the most suitable available product before reaches the limit.
+3. **Output Format**:
+   ```
+   Think: {reasoning}
+   Action: {action}
+
+Here is your task:

@@ -1,0 +1,104 @@
+data:
+  train_files: ./dataset/tree_rpo_20261029/train.parquet
+  val_files: ./dataset/alfworld_equal_groups_20261027/test_eval.parquet
+  prompt_key: problem
+  answer_key: ground_truth
+  image_key: images
+  video_key: videos
+  image_dir: null
+  video_fps: 2.0
+  max_prompt_length: 2048
+  max_response_length: 512
+  rollout_batch_size: 64
+  mini_rollout_batch_size: null
+  val_batch_size: 8
+  format_prompt: ./examples/format_prompt/blank.jinja
+  override_chat_template: null
+  shuffle: true
+  seed: 1
+  min_pixels: 262144
+  max_pixels: 4194304
+  filter_overlong_prompts: true
+algorithm:
+  adv_estimator: tree_rpo
+  use_kl_loss: true
+  kl_penalty: low_var_kl
+  kl_coef: 0.001
+  online_filtering: false
+  filter_key: overall
+  filter_type: std
+  filter_low: 0.1
+  filter_high: 10.0
+worker:
+  actor:
+    global_batch_size: 64
+    micro_batch_size_per_device_for_update: 1
+    micro_batch_size_per_device_for_experience: 2
+    max_grad_norm: 1.0
+    padding_free: true
+    dynamic_batching: true
+    ulysses_size: 1
+    model:
+      model_path: ./downloads/huggingface/models/BGTS/qwen2-5-1-5b-alfworld_sft
+      enable_gradient_checkpointing: true
+      trust_remote_code: false
+      freeze_vision_tower: false
+    optim:
+      lr: 1.0e-06
+      weight_decay: 0.01
+      strategy: adamw
+      lr_warmup_ratio: 0.0
+    fsdp:
+      enable_full_shard: true
+      enable_cpu_offload: false
+      enable_rank0_init: true
+    offload:
+      offload_params: true
+      offload_optimizer: true
+    use_torch_compile: false
+  rollout:
+    'n': 4
+    temperature: 1.0
+    top_p: 1.0
+    limit_images: 0
+    gpu_memory_utilization: 0.3
+    method: interact
+    on_policy: false
+    enforce_eager: true
+    enable_chunked_prefill: false
+    tensor_parallel_size: 1
+    disable_tqdm: false
+    val_override_config:
+      temperature: 0.6
+      top_p: 0.95
+      'n': 1
+    env_config: ./configs/tree_rpo_20261029/sampling.yaml
+  ref:
+    fsdp:
+      enable_full_shard: true
+      enable_cpu_offload: true
+      enable_rank0_init: true
+    offload:
+      offload_params: false
+  reward:
+    reward_function: ./examples/reward_function/math.py:compute_score
+trainer:
+  total_epochs: 1
+  max_steps: null
+  project_name: easy_r1
+  experiment_name: tree_rpo_20261029
+  logger:
+  - console
+  nnodes: 1
+  n_gpus_per_node: 2
+  max_try_make_batch: 20
+  val_freq: -1
+  val_before_train: false
+  val_only: false
+  val_generations_to_log: 3
+  save_freq: 20
+  save_limit: 2
+  save_model_only: false
+  save_checkpoint_path: ./saves/tree_rpo_20261029/training
+  load_checkpoint_path: null
+  find_last_checkpoint: false

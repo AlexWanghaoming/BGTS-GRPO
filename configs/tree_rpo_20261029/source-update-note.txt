@@ -1,0 +1,1 @@
+2026-10-29: support scalar tensor group IDs in TreeRPO estimator; no change to string-UID experiment behavior.

@@ -1,0 +1,39 @@
+method:
+  env_name: alfworld
+  algorithm: mcts
+  save_path: ''
+  log_path: ''
+  results_path: ./saves/tree_rpo_20261029/smoke-evaluation/results
+algo:
+  max_simulations: 1
+  max_child: 1
+  beam_size: 2
+  max_depth: 30
+  use_fewshot: false
+  workers: 1
+  self_eval_lambda: 0.5
+  self_eval_temperature: 0.0
+  self_eval_temperature_decay: 1.0
+  self_eval_top_logprobs: 20
+  self_eval_seed: null
+  best_first_action_samples: 20
+  best_first_value_samples: 20
+  best_first_termination_threshold: 1.0
+model:
+  base_url: ''
+  api_key: ''
+  model_name: ''
+  temperature: 1
+  max_tokens: 1024
+  stop: ' <'
+env:
+  env_num: 2
+  data_split: test
+  restart: false
+  env_paths:
+  - valid_unseen/look_at_obj_in_light-AlarmClock-None-DeskLamp-308/trial_T20190908_222917_366542/game.tw-pddl
+  - valid_unseen/pick_two_obj_and_place-CD-None-Safe-308/trial_T20190907_050942_897916/game.tw-pddl
+dataset:
+  min_std: 0.1
+  max_trail: 2
+  build_method: grpo
